@@ -1,0 +1,9 @@
+packages:
+  - '.'
+
+publicHoistPattern:
+  - '@inertiajs/core'
+
+allowBuilds:
+  msw: true
+  unrs-resolver: true

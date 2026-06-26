@@ -1,0 +1,1066 @@
+<!doctype html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Role & Permission Guide - LMS</title>
+        <style>
+            :root {
+                color-scheme: light;
+                --bg: #f7f8fb;
+                --surface: #ffffff;
+                --surface-soft: #f1f5f9;
+                --text: #172033;
+                --muted: #64748b;
+                --line: #dbe3ef;
+                --line-strong: #b8c4d6;
+                --accent: #0f766e;
+                --accent-soft: #e1f5f2;
+                --warn: #b45309;
+                --warn-soft: #fff7ed;
+                --danger: #b91c1c;
+                --danger-soft: #fef2f2;
+                --ok: #15803d;
+                --ok-soft: #ecfdf3;
+                --shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+            }
+
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--text);
+                font-family:
+                    Inter, ui-sans-serif, system-ui, -apple-system,
+                    BlinkMacSystemFont, "Segoe UI", sans-serif;
+                line-height: 1.55;
+            }
+
+            a {
+                color: inherit;
+            }
+
+            .page {
+                max-width: 1220px;
+                margin: 0 auto;
+                padding: 32px 20px 56px;
+            }
+
+            .hero {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) auto;
+                gap: 24px;
+                align-items: end;
+                padding: 28px;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                background: var(--surface);
+                box-shadow: var(--shadow);
+            }
+
+            .eyebrow {
+                margin: 0 0 8px;
+                color: var(--accent);
+                font-size: 13px;
+                font-weight: 700;
+                letter-spacing: 0;
+                text-transform: uppercase;
+            }
+
+            h1,
+            h2,
+            h3 {
+                margin: 0;
+                line-height: 1.2;
+            }
+
+            h1 {
+                max-width: 760px;
+                font-size: 34px;
+            }
+
+            h2 {
+                font-size: 22px;
+            }
+
+            h3 {
+                font-size: 16px;
+            }
+
+            p {
+                margin: 0;
+            }
+
+            .hero p:not(.eyebrow) {
+                max-width: 780px;
+                margin-top: 12px;
+                color: var(--muted);
+                font-size: 15px;
+            }
+
+            .meta {
+                display: grid;
+                gap: 8px;
+                min-width: 230px;
+                padding: 14px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: var(--surface-soft);
+                font-size: 13px;
+            }
+
+            .meta div {
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+            }
+
+            .meta strong {
+                color: var(--text);
+            }
+
+            .section {
+                margin-top: 22px;
+                padding: 24px;
+                border: 1px solid var(--line);
+                border-radius: 10px;
+                background: var(--surface);
+            }
+
+            .section-head {
+                display: flex;
+                gap: 16px;
+                align-items: start;
+                justify-content: space-between;
+                margin-bottom: 16px;
+            }
+
+            .section-head p {
+                max-width: 800px;
+                margin-top: 6px;
+                color: var(--muted);
+                font-size: 14px;
+            }
+
+            .grid {
+                display: grid;
+                gap: 14px;
+            }
+
+            .grid.cols-5 {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+
+            .grid.cols-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .card {
+                min-width: 0;
+                padding: 16px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: #fff;
+            }
+
+            .card .count {
+                display: block;
+                margin-top: 10px;
+                color: var(--accent);
+                font-size: 30px;
+                font-weight: 800;
+                line-height: 1;
+            }
+
+            .card p {
+                margin-top: 8px;
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+            .pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                max-width: 100%;
+                padding: 3px 8px;
+                border-radius: 999px;
+                background: var(--surface-soft);
+                color: var(--muted);
+                font-size: 12px;
+                font-weight: 700;
+                white-space: nowrap;
+            }
+
+            .pill.ok {
+                background: var(--ok-soft);
+                color: var(--ok);
+            }
+
+            .pill.warn {
+                background: var(--warn-soft);
+                color: var(--warn);
+            }
+
+            .pill.danger {
+                background: var(--danger-soft);
+                color: var(--danger);
+            }
+
+            .note {
+                padding: 14px 16px;
+                border: 1px solid var(--line);
+                border-left: 4px solid var(--accent);
+                border-radius: 8px;
+                background: #fbfefd;
+                color: var(--muted);
+                font-size: 14px;
+            }
+
+            .note strong {
+                color: var(--text);
+            }
+
+            .table-wrap {
+                overflow: auto;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+            }
+
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                background: var(--surface);
+                font-size: 13px;
+            }
+
+            th,
+            td {
+                padding: 10px 12px;
+                border-bottom: 1px solid var(--line);
+                vertical-align: top;
+            }
+
+            th {
+                position: sticky;
+                top: 0;
+                z-index: 1;
+                background: #f8fafc;
+                color: #334155;
+                font-size: 12px;
+                text-align: left;
+                text-transform: uppercase;
+            }
+
+            tbody tr:hover {
+                background: #fbfdff;
+            }
+
+            .permission {
+                min-width: 230px;
+            }
+
+            .code {
+                display: inline-flex;
+                max-width: 100%;
+                padding: 2px 6px;
+                border-radius: 5px;
+                background: #eef2f7;
+                color: #334155;
+                font-family:
+                    "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+                font-size: 12px;
+                word-break: break-word;
+            }
+
+            .yes,
+            .no {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                width: 26px;
+                height: 26px;
+                border-radius: 999px;
+                font-weight: 800;
+            }
+
+            .yes {
+                background: var(--ok-soft);
+                color: var(--ok);
+            }
+
+            .no {
+                background: #f1f5f9;
+                color: #94a3b8;
+            }
+
+            .group-title {
+                background: #f8fafc;
+                color: var(--text);
+                font-weight: 800;
+            }
+
+            .legend {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 12px;
+                color: var(--muted);
+                font-size: 13px;
+            }
+
+            .checklist {
+                display: grid;
+                gap: 10px;
+                margin: 0;
+                padding: 0;
+                list-style: none;
+            }
+
+            .checklist li {
+                display: grid;
+                grid-template-columns: 22px minmax(0, 1fr);
+                gap: 10px;
+                padding: 12px;
+                border: 1px solid var(--line);
+                border-radius: 8px;
+                background: #fff;
+            }
+
+            .checklist input {
+                width: 18px;
+                height: 18px;
+                margin-top: 2px;
+            }
+
+            .muted {
+                color: var(--muted);
+            }
+
+            .source {
+                margin-top: 12px;
+                color: var(--muted);
+                font-size: 12px;
+            }
+
+            @media (max-width: 900px) {
+                .hero {
+                    grid-template-columns: 1fr;
+                }
+
+                .grid.cols-5,
+                .grid.cols-3 {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <main class="page">
+            <section class="hero">
+                <div>
+                    <p class="eyebrow">Learning Management System</p>
+                    <h1>Hướng dẫn đánh giá phân quyền theo role</h1>
+                    <p>
+                        File này tóm tắt role, quyền và phạm vi chức năng hiện
+                        tại để bạn kiểm tra hệ thống đã phân đúng trách nhiệm
+                        chưa. Dữ liệu lấy từ enum quyền và seeder role/quyền
+                        trong source code.
+                    </p>
+                </div>
+                <div class="meta" aria-label="Tổng quan">
+                    <div><span>Role hệ thống</span><strong>5</strong></div>
+                    <div><span>Quyền chính</span><strong>38</strong></div>
+                    <div><span>Nhóm quyền</span><strong>6</strong></div>
+                    <div><span>LMS permissions</span><strong>17</strong></div>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-head">
+                    <div>
+                        <h2>Đọc Nhanh</h2>
+                        <p>
+                            Đây là cách hiểu ngắn gọn trước khi đi vào ma trận
+                            chi tiết.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid cols-5">
+                    <article class="card">
+                        <span class="pill danger">Toàn hệ thống</span>
+                        <h3>Super Admin</h3>
+                        <span class="code">super_admin</span>
+                        <span class="count">38</span>
+                        <p>
+                            Có toàn bộ quyền, bao gồm quyền hệ thống, bảo mật,
+                            audit và toàn bộ LMS.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <span class="pill warn">Quản trị công ty</span>
+                        <h3>Company Admin</h3>
+                        <span class="code">company_admin</span>
+                        <span class="count">26</span>
+                        <p>
+                            Quản lý company users và gần như toàn bộ LMS, nhưng
+                            không có quyền hệ thống lõi, security audit, xóa
+                            user, LMS audit.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <span class="pill ok">Vận hành LMS</span>
+                        <h3>Manager</h3>
+                        <span class="code">manager</span>
+                        <span class="count">18</span>
+                        <p>
+                            Tập trung vận hành LMS: nội dung, lớp học, học viên,
+                            bài tập, điểm và báo cáo giáo viên.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <span class="pill">Cơ bản</span>
+                        <h3>Staff</h3>
+                        <span class="code">staff</span>
+                        <span class="count">3</span>
+                        <p>
+                            Chỉ có quyền hồ sơ cá nhân và đổi mật khẩu. Chức
+                            năng lớp học phụ thuộc membership trong classroom.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <span class="pill">Cơ bản</span>
+                        <h3>Guest</h3>
+                        <span class="code">guest</span>
+                        <span class="count">3</span>
+                        <p>
+                            Quyền tối thiểu: xem/cập nhật hồ sơ cá nhân và đổi
+                            mật khẩu.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-head">
+                    <div>
+                        <h2>Điểm Cần Phân Biệt</h2>
+                        <p>
+                            Hệ thống có role toàn cục và vị trí trong lớp học.
+                            Hai khái niệm này không nên đánh đồng.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid cols-3">
+                    <article class="card">
+                        <h3>Role hệ thống</h3>
+                        <p>
+                            Ví dụ: Super Admin, Company Admin, Manager, Staff,
+                            Guest. Role quyết định quyền tổng thể như quản lý
+                            user, quản lý LMS, xem báo cáo.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Vị trí trong classroom</h3>
+                        <p>
+                            Ví dụ: Teacher, Assistant Teacher, Student. Đây là
+                            quan hệ theo từng lớp học, dùng cho quyền thao tác
+                            trong classroom cụ thể.
+                        </p>
+                    </article>
+                    <article class="card">
+                        <h3>Cách đánh giá đúng</h3>
+                        <p>
+                            Kiểm tra role để biết người dùng được vào module
+                            nào; kiểm tra classroom membership để biết họ được
+                            thao tác gì trong một lớp cụ thể.
+                        </p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-head">
+                    <div>
+                        <h2>Ma Trận Role / Quyền</h2>
+                        <p>
+                            Dấu ✓ nghĩa là role được cấp quyền trực tiếp qua
+                            seeder. Super Admin nhận toàn bộ quyền.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <span><span class="yes">✓</span> Có quyền</span>
+                    <span><span class="no">–</span> Không cấp trực tiếp</span>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="permission">Nhóm / Quyền</th>
+                                <th>Super Admin</th>
+                                <th>Company Admin</th>
+                                <th>Manager</th>
+                                <th>Staff</th>
+                                <th>Guest</th>
+                                <th>Ý nghĩa nghiệp vụ</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="group-title">
+                                <td colspan="7">Company</td>
+                            </tr>
+                            <tr>
+                                <td class="permission">
+                                    <span class="code">company.view</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xem thông tin công ty.</td>
+                            </tr>
+                            <tr>
+                                <td class="permission">
+                                    <span class="code">company.update</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Cập nhật cấu hình/thông tin công ty.</td>
+                            </tr>
+
+                            <tr class="group-title">
+                                <td colspan="7">Users</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">user.view</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xem danh sách/chi tiết người dùng.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">user.create</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Tạo tài khoản người dùng.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">user.update</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Cập nhật tài khoản người dùng.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">user.suspend</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Tạm khóa hoặc vô hiệu hóa tài khoản.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">user.delete</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xóa user. Hiện chỉ Super Admin có.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >user.assign_global_role</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Gán role toàn cục cho user.</td>
+                            </tr>
+
+                            <tr class="group-title">
+                                <td colspan="7">Profile</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">profile.view</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td>Xem hồ sơ cá nhân.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">profile.update</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td>Cập nhật hồ sơ cá nhân/avatar.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">password.change</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td>Đổi mật khẩu cá nhân.</td>
+                            </tr>
+
+                            <tr class="group-title">
+                                <td colspan="7">Admin System</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >admin.model_settings.view</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xem cấu hình AI/model hệ thống.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >admin.model_settings.update</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Cập nhật cấu hình AI/model.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">admin.provider.create</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Tạo provider tích hợp hệ thống.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">admin.provider.update</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Cập nhật provider tích hợp.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >admin.provider.rotate_key</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Đổi/rotate key provider.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >admin.embedding.update</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Cập nhật cấu hình embedding.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >admin.vector_index.activate</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Kích hoạt vector index.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >admin.vector_index.rollback</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Rollback vector index.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >admin.system_settings.update</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Cập nhật thiết lập hệ thống lõi.</td>
+                            </tr>
+
+                            <tr class="group-title">
+                                <td colspan="7">Security</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">security.view_events</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xem sự kiện bảo mật.</td>
+                            </tr>
+
+                            <tr class="group-title">
+                                <td colspan="7">LMS</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.dashboard.view</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Vào dashboard quản trị LMS.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">lms.content.view</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xem course, lesson, quiz, flashcard.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.content.create</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Tạo nội dung học tập.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.content.update</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Cập nhật nội dung học tập.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.content.publish</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Publish nội dung ra runtime học tập.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.content.archive</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Lưu trữ nội dung học tập.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">lms.media.manage</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Quản lý thư viện media LMS.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.classroom.view</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xem lớp học.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.classroom.create</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Tạo lớp học.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.classroom.update</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Cập nhật lớp học.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.classroom.archive</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Lưu trữ lớp học.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">lms.member.manage</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Quản lý thành viên lớp học.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code">lms.assignment.manage</span>
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Quản lý bài tập trong LMS.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">lms.grade.manage</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Chấm điểm/quản lý gradebook.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >lms.report.teacher.view</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xem báo cáo cấp giáo viên/lớp.</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="code"
+                                        >lms.report.organization.view</span
+                                    >
+                                </td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xem báo cáo toàn tổ chức.</td>
+                            </tr>
+                            <tr>
+                                <td><span class="code">lms.audit.view</span></td>
+                                <td><span class="yes">✓</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td><span class="no">–</span></td>
+                                <td>Xem audit LMS. Hiện chỉ Super Admin có.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="section">
+                <div class="section-head">
+                    <div>
+                        <h2>Checklist Đánh Giá Phân Quyền</h2>
+                        <p>
+                            Dùng checklist này khi review với nghiệp vụ hoặc QA.
+                            Nếu câu trả lời là "không", có thể cần chỉnh role,
+                            policy hoặc màn hình UI.
+                        </p>
+                    </div>
+                </div>
+
+                <ul class="checklist">
+                    <li>
+                        <input type="checkbox" aria-label="check" />
+                        <div>
+                            <strong
+                                >Company Admin có nên được quản lý user nhưng
+                                không được xóa user không?</strong
+                            >
+                            <p class="muted">
+                                Hiện tại Company Admin tạo/sửa/tạm khóa/gán role
+                                được, nhưng không có <span class="code">user.delete</span>.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <input type="checkbox" aria-label="check" />
+                        <div>
+                            <strong
+                                >Manager có cần quyền quản lý user hoặc company
+                                không?</strong
+                            >
+                            <p class="muted">
+                                Hiện tại Manager chỉ có profile và quyền vận
+                                hành LMS, không có quyền user/company.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <input type="checkbox" aria-label="check" />
+                        <div>
+                            <strong
+                                >Staff có nên vào dashboard quản trị LMS
+                                không?</strong
+                            >
+                            <p class="muted">
+                                Hiện tại Staff không có <span class="code">lms.dashboard.view</span>.
+                                Nếu Staff là giáo viên, quyền thực tế trong lớp
+                                nên đến từ classroom membership.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <input type="checkbox" aria-label="check" />
+                        <div>
+                            <strong
+                                >Guest có đúng là chỉ được quản lý hồ sơ cá nhân
+                                không?</strong
+                            >
+                            <p class="muted">
+                                Hiện tại Guest có đúng 3 quyền profile/password.
+                                Quyền học tập nên kiểm soát qua enrollment hoặc
+                                classroom membership.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <input type="checkbox" aria-label="check" />
+                        <div>
+                            <strong
+                                >Báo cáo toàn tổ chức có nên chỉ dành cho
+                                Company Admin trở lên không?</strong
+                            >
+                            <p class="muted">
+                                Hiện tại Manager chỉ xem report teacher, không
+                                xem report organization.
+                            </p>
+                        </div>
+                    </li>
+                    <li>
+                        <input type="checkbox" aria-label="check" />
+                        <div>
+                            <strong
+                                >Các quyền admin hệ thống, security và LMS audit
+                                có nên chỉ dành cho Super Admin không?</strong
+                            >
+                            <p class="muted">
+                                Hiện tại toàn bộ nhóm Admin System, Security và
+                                <span class="code">lms.audit.view</span> chỉ
+                                Super Admin có.
+                            </p>
+                        </div>
+                    </li>
+                </ul>
+
+                <p class="source">
+                    Source of truth:
+                    <span class="code">modules/core/Enums/Permission.php</span>
+                    và
+                    <span class="code">database/seeders/RolePermissionSeeder.php</span>.
+                </p>
+            </section>
+        </main>
+    </body>
+</html>

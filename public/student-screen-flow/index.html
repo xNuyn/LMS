@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Student Screen Flow</title>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #172033;
+            --muted: #5f697a;
+            --line: #ccd5df;
+            --page: #f7f9fb;
+            --panel: #ffffff;
+            --home: #2563eb;
+            --learn: #059669;
+            --task: #d97706;
+            --feedback: #7c3aed;
+            --system: #0f766e;
+            --danger: #be123c;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--ink);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.5;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .page {
+            min-width: 1100px;
+            padding: 32px;
+        }
+
+        .header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 24px;
+            margin: 0 auto 24px;
+            max-width: 1480px;
+        }
+
+        .eyebrow {
+            color: var(--muted);
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 4px 0 0;
+            font-size: 30px;
+            line-height: 1.15;
+        }
+
+        .meta {
+            color: var(--muted);
+            display: grid;
+            font-size: 13px;
+            gap: 4px;
+            justify-items: end;
+        }
+
+        .board {
+            display: grid;
+            gap: 18px;
+            margin: 0 auto;
+            max-width: 1480px;
+        }
+
+        .row {
+            align-items: stretch;
+            display: grid;
+            gap: 18px;
+        }
+
+        .row.entry {
+            grid-template-columns: 1.1fr 1.8fr 1.1fr;
+        }
+
+        .row.main {
+            grid-template-columns: 1.2fr 1.45fr 1.35fr 1.25fr;
+        }
+
+        .row.support {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .lane {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgb(23 32 51 / 8%);
+            min-height: 100%;
+            padding: 16px;
+        }
+
+        .lane-title {
+            align-items: center;
+            display: flex;
+            font-size: 13px;
+            font-weight: 800;
+            gap: 8px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+        }
+
+        .dot {
+            border-radius: 999px;
+            display: inline-flex;
+            height: 10px;
+            width: 10px;
+        }
+
+        .home { background: var(--home); }
+        .learn { background: var(--learn); }
+        .task { background: var(--task); }
+        .feedback { background: var(--feedback); }
+        .system { background: var(--system); }
+        .danger { background: var(--danger); }
+
+        .stack {
+            display: grid;
+            gap: 10px;
+        }
+
+        .screen {
+            background: #fbfcfe;
+            border: 1px solid var(--line);
+            border-left: 5px solid var(--home);
+            border-radius: 8px;
+            display: grid;
+            gap: 6px;
+            min-height: 88px;
+            padding: 12px;
+        }
+
+        .screen.learn { border-left-color: var(--learn); background: #f7fffb; }
+        .screen.task { border-left-color: var(--task); background: #fffaf1; }
+        .screen.feedback { border-left-color: var(--feedback); background: #fbf8ff; }
+        .screen.system { border-left-color: var(--system); background: #f5fffd; }
+        .screen.danger { border-left-color: var(--danger); background: #fff7f9; }
+
+        .screen strong {
+            font-size: 15px;
+            line-height: 1.25;
+        }
+
+        .route {
+            color: var(--muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .connector {
+            align-items: center;
+            color: var(--muted);
+            display: flex;
+            font-size: 12px;
+            font-weight: 700;
+            gap: 8px;
+            margin: 2px 0;
+            min-height: 18px;
+            text-transform: uppercase;
+        }
+
+        .connector::before,
+        .connector::after {
+            background: var(--line);
+            content: "";
+            display: block;
+            flex: 1;
+            height: 1px;
+        }
+
+        .split {
+            display: grid;
+            gap: 10px;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 2px;
+        }
+
+        .pill {
+            background: #eef2f6;
+            border: 1px solid #dbe2ea;
+            border-radius: 999px;
+            color: #364153;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 8px;
+            white-space: nowrap;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .legend .pill {
+            align-items: center;
+            display: inline-flex;
+            gap: 6px;
+        }
+
+        .mini-map {
+            background:
+                linear-gradient(90deg, transparent 23px, #e8edf3 24px),
+                linear-gradient(transparent 23px, #e8edf3 24px);
+            background-size: 24px 24px;
+            border: 1px dashed var(--line);
+            border-radius: 10px;
+            padding: 14px;
+        }
+
+        .mobile-note {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .page {
+                min-width: 0;
+                padding: 18px;
+            }
+
+            .header,
+            .row.entry,
+            .row.main,
+            .row.support,
+            .split {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                display: grid;
+            }
+
+            .meta {
+                justify-items: start;
+            }
+
+            .mobile-note {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <header class="header">
+            <div>
+                <div class="eyebrow">Learning Management System</div>
+                <h1>Sơ đồ di chuyển màn hình Student</h1>
+            </div>
+            <div class="meta">
+                <span>Nguồn: routes `lms.student.*` và pages `resources/js/modules/lms/pages/student`</span>
+                <span>Cập nhật theo hiện trạng route local</span>
+            </div>
+        </header>
+
+        <section class="board" aria-label="Student screen flow">
+            <div class="row entry">
+                <section class="lane">
+                    <div class="lane-title"><span class="dot home"></span>Điểm vào</div>
+                    <div class="stack">
+                        <a class="screen" href="/lms/student">
+                            <strong>Student Home</strong>
+                            <span class="route">GET /lms/student</span>
+                            <span class="note">Dashboard học viên, việc học hôm nay, lớp và bài cần tiếp tục.</span>
+                        </a>
+                    </div>
+                </section>
+
+                <section class="lane">
+                    <div class="lane-title"><span class="dot system"></span>Student Shell</div>
+                    <div class="mini-map">
+                        <div class="split">
+                            <div class="screen system">
+                                <strong>Header navigation</strong>
+                                <span class="route">Home | Classes | Assignments | Feedback | Progress</span>
+                                <span class="note">Mọi screen dưới `/lms/student/*` dùng StudentLayout.</span>
+                            </div>
+                            <div class="screen system">
+                                <strong>Global actions</strong>
+                                <span class="route">theme, locale, user menu, notifications</span>
+                                <span class="note">Notification bell mở dropdown; View all đi vào student notification page.</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lane">
+                    <div class="lane-title"><span class="dot system"></span>Thông báo</div>
+                    <div class="stack">
+                        <a class="screen system" href="/lms/student/notifications">
+                            <strong>Student Notifications</strong>
+                            <span class="route">GET /lms/student/notifications</span>
+                            <span class="note">Danh sách thông báo trong student layout.</span>
+                        </a>
+                        <div class="connector">open target / mark read</div>
+                        <div class="screen system">
+                            <strong>Notification target</strong>
+                            <span class="route">data.url</span>
+                            <span class="note">Mở màn hình đích nếu notification có URL.</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="row main">
+                <section class="lane">
+                    <div class="lane-title"><span class="dot learn"></span>Classes</div>
+                    <div class="stack">
+                        <a class="screen learn" href="/lms/student/classes">
+                            <strong>Classes Index</strong>
+                            <span class="route">GET /lms/student/classes</span>
+                            <span class="note">Danh sách lớp học đã tham gia.</span>
+                        </a>
+                        <div class="connector">select class</div>
+                        <div class="screen learn">
+                            <strong>Class Detail</strong>
+                            <span class="route">GET /lms/student/classes/{classroom}</span>
+                            <span class="note">Tổng quan lớp, khóa học, bài học, quiz liên quan.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lane">
+                    <div class="lane-title"><span class="dot learn"></span>Learning runtime</div>
+                    <div class="stack">
+                        <div class="screen learn">
+                            <strong>Course Runtime</strong>
+                            <span class="route">GET /lms/student/classes/{classroom}/courses/{course}</span>
+                            <span class="note">Xem course trong ngữ cảnh lớp.</span>
+                        </div>
+                        <div class="connector">open lesson</div>
+                        <div class="screen learn">
+                            <strong>Lesson Runtime</strong>
+                            <span class="route">GET /lms/student/classes/{classroom}/lessons/{lesson}</span>
+                            <span class="note">Học bài, ghi chú, bookmark, đánh dấu hoàn thành.</span>
+                            <div class="actions">
+                                <span class="pill">complete lesson</span>
+                                <span class="pill">add/update/delete note</span>
+                                <span class="pill">toggle bookmark</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lane">
+                    <div class="lane-title"><span class="dot task"></span>Quiz & assignment</div>
+                    <div class="stack">
+                        <div class="screen task">
+                            <strong>Quiz Attempt</strong>
+                            <span class="route">GET /lms/student/classes/{classroom}/quizzes/{quiz}/attempt</span>
+                            <span class="note">Làm quiz từ class detail hoặc learning flow.</span>
+                            <div class="actions">
+                                <span class="pill">save answer</span>
+                                <span class="pill">submit attempt</span>
+                            </div>
+                        </div>
+                        <div class="connector">submit</div>
+                        <div class="screen task">
+                            <strong>Quiz Result</strong>
+                            <span class="route">GET /lms/student/quiz-attempts/{attempt}/result</span>
+                            <span class="note">Kết quả sau khi nộp quiz.</span>
+                        </div>
+                        <div class="connector">assignment branch</div>
+                        <a class="screen task" href="/lms/student/assignments">
+                            <strong>Assignments Index</strong>
+                            <span class="route">GET /lms/student/assignments</span>
+                        </a>
+                        <div class="screen task">
+                            <strong>Assignment Detail</strong>
+                            <span class="route">GET /lms/student/assignments/{assignment}</span>
+                            <span class="note">Nộp bài, lưu nháp, nộp lại, hoặc mở quiz attempt của assignment.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lane">
+                    <div class="lane-title"><span class="dot feedback"></span>Feedback & progress</div>
+                    <div class="stack">
+                        <a class="screen feedback" href="/lms/student/feedback">
+                            <strong>Feedback Index</strong>
+                            <span class="route">GET /lms/student/feedback</span>
+                            <span class="note">Danh sách phản hồi/grade từ giáo viên.</span>
+                        </a>
+                        <div class="connector">open feedback</div>
+                        <div class="screen feedback">
+                            <strong>Feedback Detail</strong>
+                            <span class="route">GET /lms/student/feedback/{grade}</span>
+                            <span class="note">Chi tiết nhận xét, điểm, trạng thái đã đọc.</span>
+                        </div>
+                        <a class="screen system" href="/lms/student/progress">
+                            <strong>Progress</strong>
+                            <span class="route">GET /lms/student/progress</span>
+                            <span class="note">Tổng hợp tiến độ học tập và assignment.</span>
+                        </a>
+                    </div>
+                </section>
+            </div>
+
+            <div class="row support">
+                <section class="lane">
+                    <div class="lane-title"><span class="dot home"></span>Luồng chính</div>
+                    <div class="stack">
+                        <div class="screen">
+                            <strong>Home -> Classes -> Class Detail</strong>
+                            <span class="note">Luồng điều hướng học tập chính của học viên.</span>
+                        </div>
+                        <div class="screen learn">
+                            <strong>Class Detail -> Course -> Lesson</strong>
+                            <span class="note">Luồng xem nội dung và hoàn thành lesson.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lane">
+                    <div class="lane-title"><span class="dot task"></span>Luồng đánh giá</div>
+                    <div class="stack">
+                        <div class="screen task">
+                            <strong>Class/Assignment -> Attempt -> Result</strong>
+                            <span class="note">Các POST/PATCH chỉ cập nhật trạng thái; màn hình chính vẫn là attempt/result.</span>
+                        </div>
+                        <div class="screen feedback">
+                            <strong>Returned work -> Feedback Detail</strong>
+                            <span class="note">Sau khi giáo viên trả bài, học viên xem phản hồi ở Feedback.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="lane">
+                    <div class="lane-title"><span class="dot danger"></span>Ghi chú phạm vi</div>
+                    <div class="stack">
+                        <div class="screen danger">
+                            <strong>Dynamic routes cần dữ liệu thật</strong>
+                            <span class="note">Các route có `{classroom}`, `{course}`, `{lesson}`, `{quiz}`, `{assignment}`, `{attempt}`, `{grade}` là pattern, không phải URL click trực tiếp.</span>
+                        </div>
+                        <div class="legend">
+                            <span class="pill"><span class="dot home"></span>Entry</span>
+                            <span class="pill"><span class="dot learn"></span>Learning</span>
+                            <span class="pill"><span class="dot task"></span>Assessment</span>
+                            <span class="pill"><span class="dot feedback"></span>Feedback</span>
+                            <span class="pill"><span class="dot system"></span>System</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

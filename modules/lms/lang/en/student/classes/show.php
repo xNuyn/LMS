@@ -1,0 +1,108 @@
+<?php
+
+return [
+    'layout' => [
+        'brand' => 'Japanese Study',
+        'badge' => 'Student',
+        'nav' => [
+            'home' => 'Home',
+            'classes' => 'Classes',
+            'assignments' => 'Tasks',
+            'feedback' => 'Feedback',
+            'progress' => 'Progress',
+        ],
+    ],
+    'progress' => [
+        'label' => 'Complete',
+        'summary' => ':completed / :total lessons complete (:rate%)',
+        'lessons' => ':completed / :total lessons completed',
+    ],
+    'hero' => [
+        'eyebrow' => 'Class detail',
+        'next' => 'Next: :title',
+    ],
+    'metadata' => [
+        'teacher' => 'Teacher: :name',
+        'schedule_range' => ':start - :end',
+        'curriculum_count' => ':count programs',
+    ],
+    'curriculum' => [
+        'description' => 'Follow the course path your teacher prepared for this class.',
+        'title' => 'Curriculum',
+        'empty_title' => 'No courses attached',
+        'empty' => 'No active courses are attached yet.',
+        'current' => 'Current',
+        'lessons' => ':completed / :total lessons',
+        'state' => [
+            'available' => 'Available',
+            'completed' => 'Completed',
+            'current' => 'Current',
+            'in_progress' => 'In progress',
+            'next' => 'Next',
+        ],
+        'actions' => [
+            'continue' => 'Continue chapter',
+            'start' => 'Start chapter',
+            'review' => 'Review chapter',
+            'view' => 'View lessons',
+        ],
+    ],
+    'assignments' => [
+        'description' => 'Work to review, submit, or revisit.',
+        'title' => 'Assignments',
+        'empty_title' => 'No open assignments',
+        'empty' => "You're all caught up. Continue your next lesson or review completed tasks.",
+        'pending' => 'Pending',
+    ],
+    'availability' => [
+        'title' => [
+            'closed' => 'Class is not available',
+            'ended' => 'Class has ended',
+            'open' => 'Class is open',
+            'upcoming' => 'Class has not opened yet',
+        ],
+        'message' => [
+            'closed' => 'Learning is not available for this class.',
+            'ended' => 'This class ended on :date. New lesson and assignment actions are locked.',
+            'open' => 'Learning is open.',
+            'upcoming' => 'This class opens on :date. You can review the schedule and members now.',
+        ],
+        'status' => ['closed' => 'Closed', 'ended' => 'Ended', 'open' => 'Open', 'upcoming' => 'Upcoming'],
+        'locked_action' => 'Locked until class opens',
+        'locked_badge' => 'Locked',
+    ],
+    'overview' => [
+        'title' => 'Class overview',
+        'description' => 'Next learning step, tasks, and people for this class.',
+        'next_learning' => 'Next learning',
+        'open_tasks' => 'Open tasks',
+        'people' => 'People',
+        'tabs' => [
+            'assignments' => 'Tasks (:count)',
+            'members' => 'People (:count)',
+        ],
+    ],
+    'members' => [
+        'description' => ':count active people learning together.',
+        'title' => 'Classmates',
+        'empty_title' => 'No classmates yet',
+        'empty' => 'Active classmates will appear here.',
+        'search' => 'Search people',
+        'list_label' => 'Class member list',
+        'no_results_title' => 'No matching people',
+        'no_results' => 'Try another name or role.',
+        'unknown_name' => 'Class member',
+        'you' => 'You',
+        'student_code' => 'ID :code',
+        'joined' => 'Joined :date',
+    ],
+    'actions' => [
+        'open' => 'Open',
+        'continue' => 'Continue learning',
+        'start' => 'Start learning',
+        'review' => 'Review class',
+        'view' => 'View lessons',
+        'view_curriculum' => 'View curriculum',
+        'view_task' => 'View task',
+    ],
+];

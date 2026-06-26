@@ -1,0 +1,43 @@
+<?php
+
+return [
+    'head' => ':name',
+    'badge' => 'Lớp học',
+    'fallback_description' => 'Chưa có mô tả lớp.',
+    'actions' => ['edit' => 'Sửa', 'members' => 'Thành viên', 'curriculum' => 'Giáo trình', 'assignments' => 'Bài tập', 'gradebook' => 'Sổ điểm', 'activate' => 'Kích hoạt', 'close' => 'Đóng', 'archive' => 'Lưu trữ', 'restore' => 'Khôi phục', 'manage' => 'Quản lý'],
+    'dialogs' => [
+        'activate_title' => 'Kích hoạt lớp học?',
+        'activate_description' => 'Lớp đang hoạt động có thể nhận thành viên, giáo trình và bài tập.',
+        'activate_confirm' => 'Kích hoạt',
+        'close_title' => 'Đóng lớp học?',
+        'close_description' => 'Lớp đã đóng vẫn xem được nhưng không nên nhận hoạt động học mới.',
+        'close_confirm' => 'Đóng',
+        'archive_title' => 'Lưu trữ lớp học?',
+        'archive_description' => 'Lớp lưu trữ sẽ bị ẩn khỏi các màn vận hành đang hoạt động.',
+        'archive_confirm' => 'Lưu trữ',
+        'restore_title' => 'Khôi phục lớp học?',
+        'restore_description' => 'Lớp khôi phục quay về trạng thái nháp để kiểm tra lại.',
+        'restore_confirm' => 'Khôi phục',
+    ],
+    'metrics' => ['members' => 'Thành viên', 'curriculum' => 'Giáo trình', 'assignments' => 'Bài tập'],
+    'panels' => ['overview' => 'Tổng quan lớp', 'members' => 'Thành viên gần đây', 'curriculum' => 'Giáo trình đang dùng', 'assignments' => 'Bài tập gần đây', 'readiness' => 'Thiết lập vận hành', 'actions' => 'Thao tác lớp'],
+    'panel_descriptions' => [
+        'members' => 'Xem nhanh những người đang được gắn vào lớp.',
+        'curriculum' => 'Các khóa học/version đang pin cho lớp này.',
+        'assignments' => 'Các bài tập mới nhất để theo dõi hạn nộp.',
+        'readiness' => ':completed/:total mục đã sẵn sàng trước khi vận hành lớp.',
+    ],
+    'readiness' => ['members' => 'Thêm thành viên', 'curriculum' => 'Gắn giáo trình', 'assignments' => 'Chuẩn bị bài tập'],
+    'labels' => ['code' => 'Mã lớp', 'status' => 'Trạng thái', 'schedule' => 'Lịch học', 'position' => 'Vị trí', 'due' => 'Hạn nộp', 'course' => 'Khóa học', 'updated' => 'Cập nhật :value'],
+    'empty' => [
+        'members' => 'Chưa có thành viên',
+        'members_help' => 'Thêm giáo viên hoặc học viên để bắt đầu vận hành lớp.',
+        'curriculum' => 'Chưa gắn giáo trình',
+        'curriculum_help' => 'Chọn khóa học đã xuất bản để lớp có nội dung học.',
+        'assignments' => 'Chưa có bài tập',
+        'assignments_help' => 'Bài tập có thể bổ sung sau khi lớp có giáo trình hoặc quiz.',
+    ],
+    'values' => ['empty' => '-', 'unscheduled' => 'Chưa lên lịch', 'no_due_date' => 'Chưa có hạn nộp'],
+    'statuses' => ['active' => 'Đang hoạt động', 'archived' => 'Đã lưu trữ', 'closed' => 'Đã đóng', 'draft' => 'Nháp', 'invited' => 'Đã mời', 'left' => 'Đã rời lớp', 'published' => 'Đã xuất bản', 'removed' => 'Đã xóa', 'suspended' => 'Tạm khóa'],
+    'positions' => ['assistant_teacher' => 'Trợ giảng', 'class_monitor' => 'Lớp trưởng', 'observer' => 'Quan sát viên', 'student' => 'Học viên', 'supervisor' => 'Giám sát', 'teacher' => 'Giáo viên'],
+];

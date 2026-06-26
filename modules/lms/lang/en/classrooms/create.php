@@ -1,0 +1,53 @@
+<?php
+
+return [
+    'head' => 'Create Classroom',
+    'badge' => 'New classroom',
+    'title' => 'Create classroom',
+    'description' => 'Set the class identity and schedule before adding learners and curriculum.',
+    'form' => [
+        'name' => 'Name',
+        'code' => 'Code',
+        'description' => 'Description',
+        'starts_at' => 'Starts at',
+        'ends_at' => 'Ends at',
+        'save' => 'Create classroom',
+        'cancel' => 'Cancel',
+        'reset' => 'Reset',
+        'regenerate_code' => 'Regenerate class code',
+        'error_title' => 'Classroom needs review',
+        'error_description' => 'Check the highlighted fields before saving.',
+        'date_error_title' => 'Operating dates need review',
+        'date_order_error' => 'End date must be on or after the start date.',
+        'sections' => [
+            'identity' => 'Class identity',
+            'identity_help' => 'Name and code the class for operations, search, and invitations.',
+            'schedule' => 'Operating dates',
+            'schedule_help' => 'Use these dates to keep teachers and learners aligned on the class timeline.',
+            'notes' => 'Operating notes',
+            'notes_help' => 'Capture class goals, learner profile, or internal operating notes.',
+        ],
+        'hints' => [
+            'name' => 'Include level, schedule, or learner group when useful.',
+            'code_auto' => 'Code is generated from the class name.',
+            'code_manual' => 'Code has been edited manually.',
+        ],
+        'preview' => [
+            'title' => 'Class preview',
+            'description' => 'New classes are created as drafts.',
+            'status_draft' => 'Draft',
+            'empty_name' => 'No class name yet',
+            'empty_code' => 'No class code yet',
+            'schedule' => 'Schedule',
+            'empty_schedule' => 'No dates set',
+        ],
+        'next_steps' => [
+            'title' => 'After creation',
+            'description' => 'Complete the class from the dedicated management screens.',
+            'curriculum' => 'Add curriculum',
+            'learners' => 'Add learners',
+            'activate' => 'Activate class',
+        ],
+        'placeholders' => ['name' => 'N5 Morning Class', 'code' => 'JP-N5-AM', 'description' => 'Class purpose and operating notes.'],
+    ],
+];

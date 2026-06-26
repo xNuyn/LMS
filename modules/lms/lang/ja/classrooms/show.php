@@ -1,0 +1,43 @@
+<?php
+
+return [
+    'head' => ':name',
+    'badge' => 'クラス',
+    'fallback_description' => 'クラス説明はありません。',
+    'actions' => ['edit' => '編集', 'members' => 'メンバー', 'curriculum' => 'カリキュラム', 'assignments' => '課題', 'gradebook' => '成績表', 'activate' => '有効化', 'close' => '終了', 'archive' => 'アーカイブ', 'restore' => '復元', 'manage' => '管理'],
+    'dialogs' => [
+        'activate_title' => 'クラスを有効化しますか？',
+        'activate_description' => '有効なクラスにはメンバー、カリキュラム、課題を追加できます。',
+        'activate_confirm' => '有効化',
+        'close_title' => 'クラスを終了しますか？',
+        'close_description' => '終了したクラスは表示できますが、新しい学習活動は追加しない想定です。',
+        'close_confirm' => '終了',
+        'archive_title' => 'クラスをアーカイブしますか？',
+        'archive_description' => 'アーカイブされたクラスは通常の運用ビューから非表示になります。',
+        'archive_confirm' => 'アーカイブ',
+        'restore_title' => 'クラスを復元しますか？',
+        'restore_description' => '復元したクラスは確認用の下書き状態に戻ります。',
+        'restore_confirm' => '復元',
+    ],
+    'metrics' => ['members' => 'メンバー', 'curriculum' => 'カリキュラム', 'assignments' => '課題'],
+    'panels' => ['overview' => 'クラス概要', 'members' => '最近のメンバー', 'curriculum' => '利用中のカリキュラム', 'assignments' => '最近の課題', 'readiness' => '運用準備', 'actions' => 'クラス操作'],
+    'panel_descriptions' => [
+        'members' => 'このクラスに紐づくユーザーの概要です。',
+        'curriculum' => 'このクラスに固定されたコースバージョンです。',
+        'assignments' => '最新の課題と期限を確認できます。',
+        'readiness' => '運用開始前の準備が :completed/:total 件完了しています。',
+    ],
+    'readiness' => ['members' => 'メンバーを追加', 'curriculum' => 'カリキュラムを設定', 'assignments' => '課題を準備'],
+    'labels' => ['code' => 'コード', 'status' => 'ステータス', 'schedule' => '日程', 'position' => '役割', 'due' => '期限', 'course' => 'コース', 'updated' => ':value 更新'],
+    'empty' => [
+        'members' => 'メンバーはまだいません',
+        'members_help' => 'クラス運用前に教師または学習者を追加してください。',
+        'curriculum' => 'カリキュラムは未設定です',
+        'curriculum_help' => '公開済みコースを設定すると学習内容を開始できます。',
+        'assignments' => '課題はまだありません',
+        'assignments_help' => 'カリキュラムまたはクイズ準備後に課題を追加できます。',
+    ],
+    'values' => ['empty' => '-', 'unscheduled' => '未設定', 'no_due_date' => '期限なし'],
+    'statuses' => ['active' => '有効', 'archived' => 'アーカイブ済み', 'closed' => '終了', 'draft' => '下書き', 'invited' => '招待済み', 'left' => '退出済み', 'published' => '公開済み', 'removed' => '削除済み', 'suspended' => '停止中'],
+    'positions' => ['assistant_teacher' => 'アシスタント教師', 'class_monitor' => 'クラスモニター', 'observer' => 'オブザーバー', 'student' => '学生', 'supervisor' => 'スーパーバイザー', 'teacher' => '教師'],
+];

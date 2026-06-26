@@ -1,0 +1,98 @@
+# .understandignore — patterns for files/dirs to exclude from analysis
+# Syntax: same as .gitignore (globs, # comments, ! negation, trailing / for dirs)
+# Lines below are suggestions — uncomment to activate.
+# Use ! prefix to force-include something excluded by defaults.
+#
+# Built-in defaults (always excluded unless negated):
+#   node_modules/, .git/, dist/, build/, obj/, *.lock, *.min.js, etc.
+#
+# Understand Anything generated output
+.understand-anything/
+
+# Laravel/runtime generated output
+/.phpunit.cache
+/bootstrap/ssr
+/bootstrap/cache
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+/storage/framework/
+
+# Wayfinder generated TypeScript
+/resources/js/actions
+/resources/js/routes
+/resources/js/wayfinder
+
+# Local secrets and machine-specific files
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+/auth.json
+/.fleet
+/.idea
+/.nova
+/.vscode
+/.zed
+.local/
+
+# Agent/editor helper bundles, not application architecture
+/.agents/
+/.claude/
+/.codex/
+/.cursor/
+
+# --- From .gitignore (uncomment to exclude) ---
+
+# /.phpunit.cache
+# /bootstrap/ssr
+# /node_modules
+# /public/build
+# /public/fonts-manifest.dev.json
+# /public/hot
+# /public/storage
+# /storage/*.key
+# /storage/pail
+# /storage/framework/phpstan
+# /resources/js/actions
+# /resources/js/routes
+# /resources/js/wayfinder
+# /vendor
+# .DS_Store
+# .env
+# .env.backup
+# .env.production
+# .phpactor.json
+# .phpunit.result.cache
+# Homestead.json
+# Homestead.yaml
+# npm-debug.log
+# yarn-error.log
+# /auth.json
+# /.fleet
+# /.idea
+# /.nova
+# /.vscode
+# /.zed
+# .local/
+
+# --- Detected directories (uncomment to exclude) ---
+
+# tests/
+# docs/
+# scripts/
+
+# --- Test file patterns (uncomment to exclude) ---
+
+# *.test.*
+# *.spec.*
+# *.snap

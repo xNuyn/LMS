@@ -1,0 +1,43 @@
+<?php
+
+return [
+    'head' => ':name',
+    'badge' => 'Classroom',
+    'fallback_description' => 'No classroom description.',
+    'actions' => ['edit' => 'Edit', 'members' => 'Members', 'curriculum' => 'Curriculum', 'assignments' => 'Assignments', 'gradebook' => 'Gradebook', 'activate' => 'Activate', 'close' => 'Close', 'archive' => 'Archive', 'restore' => 'Restore', 'manage' => 'Manage'],
+    'dialogs' => [
+        'activate_title' => 'Activate classroom?',
+        'activate_description' => 'Active classrooms can receive members, curriculum, and assignments.',
+        'activate_confirm' => 'Activate',
+        'close_title' => 'Close classroom?',
+        'close_description' => 'Closed classrooms remain visible but should no longer receive new learning activity.',
+        'close_confirm' => 'Close',
+        'archive_title' => 'Archive classroom?',
+        'archive_description' => 'Archived classrooms are hidden from active operating views.',
+        'archive_confirm' => 'Archive',
+        'restore_title' => 'Restore classroom?',
+        'restore_description' => 'Restored classrooms return to draft status for review.',
+        'restore_confirm' => 'Restore',
+    ],
+    'metrics' => ['members' => 'Members', 'curriculum' => 'Curriculum', 'assignments' => 'Assignments'],
+    'panels' => ['overview' => 'Class overview', 'members' => 'Recent members', 'curriculum' => 'Active curriculum', 'assignments' => 'Recent assignments', 'readiness' => 'Operational setup', 'actions' => 'Classroom actions'],
+    'panel_descriptions' => [
+        'members' => 'Quick view of people attached to this classroom.',
+        'curriculum' => 'Course versions pinned to this classroom.',
+        'assignments' => 'Latest assignments and due dates to track.',
+        'readiness' => ':completed/:total items are ready before operating this classroom.',
+    ],
+    'readiness' => ['members' => 'Add members', 'curriculum' => 'Attach curriculum', 'assignments' => 'Prepare assignments'],
+    'labels' => ['code' => 'Code', 'status' => 'Status', 'schedule' => 'Schedule', 'position' => 'Position', 'due' => 'Due', 'course' => 'Course', 'updated' => 'Updated :value'],
+    'empty' => [
+        'members' => 'No members yet',
+        'members_help' => 'Add teachers or learners before operating the classroom.',
+        'curriculum' => 'No curriculum attached',
+        'curriculum_help' => 'Attach a published course so this classroom has learning content.',
+        'assignments' => 'No assignments yet',
+        'assignments_help' => 'Assignments can be added after curriculum or quizzes are ready.',
+    ],
+    'values' => ['empty' => '-', 'unscheduled' => 'Unscheduled', 'no_due_date' => 'No due date'],
+    'statuses' => ['active' => 'Active', 'archived' => 'Archived', 'closed' => 'Closed', 'draft' => 'Draft', 'invited' => 'Invited', 'left' => 'Left', 'published' => 'Published', 'removed' => 'Removed', 'suspended' => 'Suspended'],
+    'positions' => ['assistant_teacher' => 'Assistant teacher', 'class_monitor' => 'Class monitor', 'observer' => 'Observer', 'student' => 'Student', 'supervisor' => 'Supervisor', 'teacher' => 'Teacher'],
+];

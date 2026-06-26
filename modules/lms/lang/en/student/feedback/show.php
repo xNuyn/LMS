@@ -1,0 +1,77 @@
+<?php
+
+return [
+    'layout' => [
+        'brand' => 'Japanese Study',
+        'badge' => 'Student',
+        'nav' => [
+            'home' => 'Home',
+            'classes' => 'Classes',
+            'assignments' => 'Tasks',
+            'feedback' => 'Feedback',
+            'progress' => 'Progress',
+        ],
+    ],
+    'head' => 'Feedback Detail',
+    'eyebrow' => 'Teacher feedback',
+    'score' => 'Score: :score / :max',
+    'score_title' => 'Score summary',
+    'score_missing' => 'No teacher grade',
+    'score_percent' => ':percent% of available points',
+    'returned_at' => 'Returned :date',
+    'returned_pending' => 'Return date pending',
+    'badges' => [
+        'read' => 'Read',
+        'unread' => 'Unread',
+    ],
+    'feedback' => [
+        'title' => 'Teacher Feedback',
+        'description' => 'Read the notes, then revise or continue learning with context.',
+        'empty' => 'No teacher comments were added.',
+    ],
+    'quiz' => [
+        'eyebrow' => 'Quiz result',
+        'title' => 'Quiz result',
+        'teacher_comments_title' => 'Teacher comments',
+        'description' => 'Review the released quiz score and any teacher comments.',
+        'empty_comments' => 'No teacher comments were added for this quiz result.',
+        'score_missing' => 'No teacher grade',
+        'result_at' => 'Result :date',
+        'result_pending' => 'Result date unavailable',
+    ],
+    'revision' => [
+        'title' => 'Revision requested',
+        'required' => 'A revision is required before this work can be completed.',
+        'due_at' => 'Revision due :date',
+    ],
+    'submission' => [
+        'title' => 'Original submission',
+        'description' => 'Review what was submitted for this feedback.',
+        'attempt' => 'Attempt :attempt',
+        'submitted_at' => 'Submitted :date',
+        'no_text' => 'No written response was submitted.',
+        'attachments' => 'Attachments',
+    ],
+    'rubric' => [
+        'title' => 'Rubric result',
+        'total' => 'Total: :score',
+        'score' => ':score / :max',
+    ],
+    'context' => [
+        'assignment' => 'Work',
+        'classroom' => 'Class',
+        'course' => 'Course',
+        'no_classroom' => 'Classroom context unavailable',
+        'no_reviewer' => 'Reviewer unavailable',
+        'reviewer' => 'Reviewer',
+        'state' => 'Read state',
+    ],
+    'actions' => [
+        'mark_read' => 'Mark read',
+        'read' => 'Read',
+        'open_assignment' => 'Open assignment',
+        'open_quiz_result' => 'Open quiz result',
+        'back_to_feedback' => 'Back to feedback',
+        'review_and_resubmit' => 'Review and resubmit',
+    ],
+];

@@ -1,0 +1,53 @@
+<?php
+
+return [
+    'head' => 'Tạo lớp học',
+    'badge' => 'Lớp mới',
+    'title' => 'Tạo lớp học',
+    'description' => 'Thiết lập thông tin lớp và lịch học trước khi thêm học viên và giáo trình.',
+    'form' => [
+        'name' => 'Tên lớp',
+        'code' => 'Mã lớp',
+        'description' => 'Mô tả',
+        'starts_at' => 'Ngày bắt đầu',
+        'ends_at' => 'Ngày kết thúc',
+        'save' => 'Tạo lớp',
+        'cancel' => 'Hủy',
+        'reset' => 'Đặt lại',
+        'regenerate_code' => 'Tạo lại mã lớp',
+        'error_title' => 'Cần kiểm tra lớp học',
+        'error_description' => 'Kiểm tra các trường được đánh dấu trước khi lưu.',
+        'date_error_title' => 'Ngày vận hành chưa hợp lệ',
+        'date_order_error' => 'Ngày kết thúc phải sau hoặc bằng ngày bắt đầu.',
+        'sections' => [
+            'identity' => 'Thông tin lớp',
+            'identity_help' => 'Đặt tên và mã lớp để quản lý, tìm kiếm và mời học viên.',
+            'schedule' => 'Thời gian vận hành',
+            'schedule_help' => 'Khoảng ngày này giúp giáo viên và học viên biết lớp đang ở giai đoạn nào.',
+            'notes' => 'Ghi chú vận hành',
+            'notes_help' => 'Mục tiêu lớp, đối tượng học viên hoặc lưu ý cho đội vận hành.',
+        ],
+        'hints' => [
+            'name' => 'Tên nên thể hiện trình độ, ca học hoặc nhóm học viên.',
+            'code_auto' => 'Mã lớp đang tự tạo từ tên lớp.',
+            'code_manual' => 'Mã lớp đã được chỉnh thủ công.',
+        ],
+        'preview' => [
+            'title' => 'Xem trước lớp',
+            'description' => 'Lớp mới sẽ được tạo ở trạng thái bản nháp.',
+            'status_draft' => 'Draft',
+            'empty_name' => 'Chưa nhập tên lớp',
+            'empty_code' => 'Chưa có mã lớp',
+            'schedule' => 'Lịch học',
+            'empty_schedule' => 'Chưa đặt thời gian',
+        ],
+        'next_steps' => [
+            'title' => 'Sau khi tạo lớp',
+            'description' => 'Hoàn thiện lớp ở các màn quản lý riêng.',
+            'curriculum' => 'Thêm giáo trình',
+            'learners' => 'Thêm học viên',
+            'activate' => 'Kích hoạt lớp',
+        ],
+        'placeholders' => ['name' => 'Lớp N5 buổi sáng', 'code' => 'JP-N5-AM', 'description' => 'Mục tiêu lớp và ghi chú vận hành.'],
+    ],
+];

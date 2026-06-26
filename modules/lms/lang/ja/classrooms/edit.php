@@ -1,0 +1,53 @@
+<?php
+
+return [
+    'head' => ':name を編集',
+    'badge' => 'クラス設定',
+    'title' => 'クラスを編集',
+    'description' => 'クラスの基本情報と日程を更新します。',
+    'form' => [
+        'name' => '名前',
+        'code' => 'コード',
+        'description' => '説明',
+        'starts_at' => '開始日',
+        'ends_at' => '終了日',
+        'save' => '変更を保存',
+        'cancel' => 'キャンセル',
+        'reset' => 'リセット',
+        'regenerate_code' => 'クラスコードを再生成',
+        'error_title' => 'クラス情報を確認してください',
+        'error_description' => '保存する前に強調表示された項目を確認してください。',
+        'date_error_title' => '運用日程を確認してください',
+        'date_order_error' => '終了日は開始日以降にしてください。',
+        'sections' => [
+            'identity' => 'クラス情報',
+            'identity_help' => '運用、検索、招待に使うクラス名とコードを更新します。',
+            'schedule' => '運用日程',
+            'schedule_help' => '教師と学習者がクラスの期間を把握できるようにします。',
+            'notes' => '運用メモ',
+            'notes_help' => 'クラスの目的、学習者像、運用上のメモを記録します。',
+        ],
+        'hints' => [
+            'name' => '必要に応じてレベル、時間帯、学習者グループを含めます。',
+            'code_auto' => 'コードはクラス名から自動生成されます。',
+            'code_manual' => 'コードは手動で編集されています。',
+        ],
+        'preview' => [
+            'title' => 'クラスプレビュー',
+            'description' => '運用担当者向けの表示内容です。',
+            'status_draft' => 'Draft',
+            'empty_name' => 'クラス名未入力',
+            'empty_code' => 'コード未設定',
+            'schedule' => '日程',
+            'empty_schedule' => '日程未設定',
+        ],
+        'next_steps' => [
+            'title' => '運用フロー',
+            'description' => '残りの設定はクラス詳細画面で管理します。',
+            'curriculum' => 'カリキュラムを更新',
+            'learners' => '学習者を管理',
+            'activate' => '有効化または終了',
+        ],
+        'placeholders' => ['name' => 'N5 朝クラス', 'code' => 'JP-N5-AM', 'description' => 'クラスの目的と運用メモ。'],
+    ],
+];

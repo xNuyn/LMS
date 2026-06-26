@@ -1,0 +1,65 @@
+<?php
+
+return [
+    'layout' => [
+        'brand' => 'Japanese Study',
+        'badge' => 'Student',
+        'nav' => [
+            'home' => 'Home',
+            'classes' => 'Classes',
+            'assignments' => 'Tasks',
+            'feedback' => 'Feedback',
+            'progress' => 'Progress',
+        ],
+    ],
+    'content' => [
+        'empty' => 'No lesson content is available yet.',
+        'embed_title' => 'Lesson media',
+        'flashcards_title' => 'Flashcards',
+        'flashcards_count' => ':count cards',
+        'flashcard_progress' => ':current / :total',
+        'flashcard_front' => 'Front',
+        'flashcard_back' => 'Back',
+        'flashcard_flip' => 'Flip card',
+        'flashcard_flip_back' => 'Flip back',
+        'flashcard_previous' => 'Previous',
+        'flashcard_next' => 'Next',
+        'flashcard_go_to' => 'Go to card :number',
+        'flashcard_reveal' => 'Reveal answer',
+        'flashcard_hide' => 'Hide answer',
+        'flashcard_empty' => 'No content',
+        'quiz_title' => 'Quiz checkpoint',
+        'quiz_handoff' => 'Start the quiz when you are ready. Your attempt opens in the learner quiz runtime.',
+        'quiz_question_count' => ':count questions',
+        'quiz_time_limit' => ':minutes min',
+        'quiz_attempt_limit' => ':count attempts',
+    ],
+    'meta' => [
+        'duration' => ':minutes min lesson',
+        'self_paced' => 'Self-paced lesson',
+    ],
+    'actions' => [
+        'complete' => 'Mark complete',
+        'completed' => 'Completed',
+        'start_quiz' => 'Start quiz',
+    ],
+    'bookmarks' => [
+        'title' => 'Bookmarks',
+        'add' => 'Bookmark lesson',
+        'count' => ':count bookmarks',
+    ],
+    'notes' => [
+        'description' => 'Capture reminders and examples for your own review.',
+        'title' => 'Private notes',
+        'placeholder' => 'Write a private note for this lesson.',
+        'save' => 'Save note',
+        'delete' => 'Delete',
+        'edit' => 'Edit',
+        'save_edit' => 'Save',
+        'cancel_edit' => 'Cancel',
+    ],
+    'navigation' => [
+        'previous' => 'Previous lesson',
+        'next' => 'Next lesson',
+    ],
+];

@@ -1,0 +1,127 @@
+# default:
+#  tags:
+#    - ubuntu-vps
+
+stages:
+  - prepare
+  - lint
+  - test
+  - build
+  - deploy
+
+variables:
+  APP_ENV: testing
+  APP_DEBUG: "true"
+  CACHE_STORE: array
+  COMPOSER_CACHE_DIR: .composer-cache
+  SESSION_DRIVER: array
+  QUEUE_CONNECTION: sync
+
+  DB_CONNECTION: sqlite
+  DB_DATABASE: database/database.sqlite
+
+.backend-template:
+  image: composer:2.9.8
+  cache:
+    key:
+      files:
+        - composer.lock
+    paths:
+      - .composer-cache/
+      - vendor/
+  before_script:
+    - php -v
+    - composer --version
+    - composer install --prefer-dist --no-interaction --no-progress
+
+.frontend-template:
+  image: node:22-bookworm-slim
+  variables:
+    WAYFINDER_GENERATE_COMMAND: 'true'
+  cache:
+    key:
+      files:
+        - pnpm-lock.yaml
+    paths:
+      - .pnpm-store/
+  dependencies:
+    - wayfinder-generate
+  before_script:
+    - node -v
+    - corepack enable
+    - corepack prepare pnpm@11.1.2 --activate
+    - pnpm -v
+    - pnpm config set store-dir .pnpm-store
+    - pnpm install --frozen-lockfile
+
+wayfinder-generate:
+  extends: .backend-template
+  stage: prepare
+  script:
+    - php artisan wayfinder:generate --with-form --no-interaction
+  artifacts:
+    paths:
+      - resources/js/actions/
+      - resources/js/routes/
+      - resources/js/wayfinder/
+    expire_in: 1 hour
+
+php-lint:
+  extends: .backend-template
+  stage: lint
+  script:
+    - composer lint:php
+
+php-static-analysis:
+  extends: .backend-template
+  stage: lint
+  script:
+    - composer analyse:php
+  allow_failure: false
+
+backend-test:
+  extends: .backend-template
+  stage: test
+  script:
+    - cp .env.example .env
+    - mkdir -p database
+    - touch database/database.sqlite
+    - php artisan key:generate --no-interaction
+    - php artisan config:clear
+    - php artisan migrate --force --no-interaction
+    - php artisan test --compact
+
+frontend-lint:
+  extends: .frontend-template
+  stage: lint
+  script:
+    - pnpm run lint
+
+frontend-typecheck:
+  extends: .frontend-template
+  stage: lint
+  script:
+    - pnpm exec tsc --noEmit
+  allow_failure: false
+
+frontend-build:
+  extends: .frontend-template
+  stage: build
+  script:
+    - pnpm run build
+  artifacts:
+    paths:
+      - public/build/
+    expire_in: 1 week
+
+deploy-production:
+  image: alpine:3.20
+  stage: deploy
+  script:
+    - echo "Deploy step is not configured yet."
+    - echo "Add SSH/Envoy/Deployer commands here later."
+  environment:
+    name: production
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual
